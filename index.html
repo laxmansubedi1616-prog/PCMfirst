@@ -1,0 +1,42 @@
+<h1>HTML Canvas Drawing Example</h1>
+
+<canvas id="myCanvas" width="500" height="300"></canvas>
+
+<style>
+    canvas {
+        border: 2px solid black;
+    }
+</style>
+
+<script>
+    const canvas = document.getElementById('myCanvas');
+    const ctx = canvas.getContext('2d'); // Get the 2D rendering context
+
+    //--- Drawing a Rectangle
+    ctx.fillStyle = 'blue';  // Set fill color to blue
+    ctx.fillRect(100, 50, 100, 75);  // x, y, width, height
+
+    //--- Drawing another Rectangle
+    ctx.fillStyle = 'red';   // Set fill color to red
+    ctx.fillRect(300, 100, 150, 90); // fixed: second box inside canvas
+
+    //--- Stroked Rectangle
+    ctx.strokeStyle = 'yellow';
+    ctx.lineWidth = 3;
+    ctx.strokeRect(180, 30, 120, 90);
+   ctx.beginPath();
+    ctx.arc(100, 200, 40, 0, Math.PI * 2); 
+    ctx.fillStyle = 'purple';
+    ctx.fill();
+
+    ctx.beginPath();
+    ctx.moveTo(300, 200);   // First point
+    ctx.lineTo(350, 120);   // Second point
+    ctx.lineTo(400, 200);   // Third point
+    ctx.closePath();
+
+    ctx.fillStyle = 'orange';
+    ctx.fill();
+</script>
+
+
